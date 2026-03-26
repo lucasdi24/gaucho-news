@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: news
+    // Fields:
+    //   - title: string (required)
+    //   - source: string (required)
+    //   - relevance: int (required)
+    //   - authorUid: string (required)
+    //   - createdAt: string (required, ISO 8601)
+    //
+    // Collection: sources
+    // Fields:
+    //   - name: string (required)
+    //   - url: string (required)
+    //   - isActive: bool (required)
+    //   - authorUid: string (required)
+    //
+    // Collection: settings
+    // Fields:
+    //   - discordWebhook: string
+    //   - minRelevance: int
+    //   - keywords: list
+    //   - agencyContext: string
+    //   - authorUid: string (required)
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.authorUid;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "lucas@gaucho.digital" && request.auth.token.email_verified == true));
+    }
+
+    function isValidNews(data) {
+      return data.title is string && data.title.size() > 0 && data.title.size() < 500 &&
+             data.source is string && data.source.size() > 0 &&
+             data.relevance is int && data.relevance >= 0 && data.relevance <= 100 &&
+             data.authorUid == request.auth.uid;
+    }
+
+    function isValidSource(data) {
+      return data.name is string && data.name.size() > 0 &&
+             data.url is string && data.url.size() > 0 &&
+             data.isActive is bool &&
+             data.authorUid == request.auth.uid;
+    }
+
+    function isValidSettings(data) {
+      return data.authorUid == request.auth.uid &&
+             (!('minRelevance' in data) || (data.minRelevance is int && data.minRelevance >= 0 && data.minRelevance <= 100)) &&
+             (!('keywords' in data) || data.keywords is list) &&
+             (!('agencyContext' in data) || (data.agencyContext is string && data.agencyContext.size() < 5000));
+    }
+
+    match /news/{newsId} {
+      allow read: if isAuthenticated() && isDocOwner();
+      allow create: if isAuthenticated() && isValidNews(request.resource.data);
+      allow update: if isAuthenticated() && isDocOwner() && isValidNews(request.resource.data);
+      allow delete: if isAuthenticated() && isDocOwner();
+    }
+
+    match /sources/{sourceId} {
+      allow read: if isAuthenticated() && isDocOwner();
+      allow create: if isAuthenticated() && isValidSource(request.resource.data);
+      allow update: if isAuthenticated() && isDocOwner() && isValidSource(request.resource.data);
+      allow delete: if isAuthenticated() && isDocOwner();
+    }
+
+    match /settings/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidSettings(request.resource.data);
+    }
+  }
+}

@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  --color-secondary-dim: #4a40a8;
+  --color-on-surface-variant: #5a5781;
+  --color-secondary-fixed: #d1ccff;
+  --color-background: #f9f5ff;
+  --color-on-primary: #f3f1ff;
+  --color-secondary-fixed-dim: #c2bdff;
+  --color-on-primary-container: #001272;
+  --color-on-secondary-fixed: #2d1f8c;
+  --color-secondary: #564cb5;
+  --color-error-container: #f74b6d;
+  --color-on-error-container: #510017;
+  --color-on-tertiary-fixed-variant: #005762;
+  --color-on-primary-fixed: #000000;
+  --color-on-background: #2d2a51;
+  --color-outline-variant: #ada8d7;
+  --color-outline: #76729e;
+  --color-primary-fixed: #8a99fe;
+  --color-surface-container-high: #e4dfff;
+  --color-surface-tint: #4452b3;
+  --color-on-error: #ffefef;
+  --color-inverse-primary: #8a99fe;
+  --color-inverse-surface: #0c082f;
+  --color-inverse-on-surface: #9c98c6;
+  --color-surface: #f9f5ff;
+  --color-error-dim: #a70138;
+  --color-error: #b41340;
+  --color-primary-fixed-dim: #7d8cef;
+  --color-on-secondary-container: #4137a0;
+  --color-tertiary: #006571;
+  --color-on-primary-fixed-variant: #091d82;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #2d2a51;
+  --color-tertiary-container: #00e3fd;
+  --color-on-secondary: #f5f0ff;
+  --color-on-tertiary-fixed: #003840;
+  --color-primary-container: #8a99fe;
+  --color-surface-bright: #f9f5ff;
+  --color-on-tertiary-container: #004d57;
+  --color-surface-container: #eae5ff;
+  --color-on-tertiary: #d8f8ff;
+  --color-primary: #4452b3;
+  --color-surface-container-highest: #ded9ff;
+  --color-tertiary-fixed-dim: #00d4ec;
+  --color-primary-dim: #3746a6;
+  --color-tertiary-dim: #005863;
+  --color-surface-dim: #d4cfff;
+  --color-tertiary-fixed: #00e3fd;
+  --color-on-secondary-fixed-variant: #4b41a9;
+  --color-surface-variant: #ded9ff;
+  --color-surface-container-low: #f3eeff;
+  --color-secondary-container: #d1ccff;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;700;800&display=swap');
+
+body {
+  @apply bg-background text-on-background font-sans;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-headline;
+}
+
+.automation-glow {
+  position: relative;
+}
+
+.automation-glow::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1rem;
+  bottom: 1rem;
+  width: 3px;
+  @apply bg-tertiary-container rounded-full;
+}

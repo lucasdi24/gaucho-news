@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "NewsItem": {
+      "title": "News Item",
+      "description": "A single news article analyzed by AI.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "source": { "type": "string" },
+        "time": { "type": "string" },
+        "relevance": { "type": "integer" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "isLive": { "type": "boolean" },
+        "isHighImpact": { "type": "boolean" },
+        "url": { "type": "string" },
+        "aiInsight": { "type": "string" },
+        "keyTakeaway": { "type": "string" },
+        "strategicFit": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "source", "relevance", "authorUid", "createdAt"]
+    },
+    "Source": {
+      "title": "News Source",
+      "description": "An RSS or URL source for news.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "lastSynced": { "type": "string", "format": "date-time" },
+        "authorUid": { "type": "string" }
+      },
+      "required": ["name", "url", "isActive", "authorUid"]
+    },
+    "Settings": {
+      "title": "User Settings",
+      "description": "Automation and filtering settings for the user.",
+      "type": "object",
+      "properties": {
+        "discordWebhook": { "type": "string" },
+        "minRelevance": { "type": "integer" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "authorUid": { "type": "string" }
+      },
+      "required": ["authorUid"]
+    }
+  },
+  "firestore": {
+    "/news": {
+      "schema": "NewsItem",
+      "description": "Collection of analyzed news items."
+    },
+    "/sources": {
+      "schema": "Source",
+      "description": "Collection of news sources."
+    },
+    "/settings/{userId}": {
+      "schema": "Settings",
+      "description": "User-specific settings."
+    }
+  }
+}
